@@ -1,0 +1,24 @@
+{
+  "name": "@wildguard/database",
+  "version": "0.2.0",
+  "private": true,
+  "main": "./db.ts",
+  "types": "./db.ts",
+  "scripts": {
+    "seed": "tsx seed.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@electric-sql/pglite": "^0.2.17",
+    "bcryptjs": "^3.0.0",
+    "dotenv": "^16.4.7",
+    "pg": "^8.13.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "^2.4.6",
+    "@types/node": "^22.0.0",
+    "@types/pg": "^8.11.0",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.0"
+  }
+}

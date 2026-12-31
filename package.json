@@ -1,0 +1,18 @@
+{
+  "name": "wildguard-monorepo",
+  "version": "0.2.0",
+  "private": true,
+  "workspaces": [
+    "frontend",
+    "backend",
+    "database"
+  ],
+  "scripts": {
+    "dev:backend": "npm --workspace=@wildguard/backend run dev",
+    "dev:frontend": "npm --workspace=@wildguard/frontend run dev",
+    "build": "npm --workspace=@wildguard/backend run build && npm --workspace=@wildguard/frontend run build",
+    "typecheck": "npm --workspace=@wildguard/backend run typecheck && npm --workspace=@wildguard/frontend run typecheck",
+    "db:seed": "npm --workspace=@wildguard/database run seed",
+    "test": "node scripts/verify.mjs"
+  }
+}

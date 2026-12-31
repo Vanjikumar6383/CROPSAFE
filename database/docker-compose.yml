@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgis/postgis:16-3.4
+    container_name: wildguard-postgis
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-wildguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-wildguard_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-wildguard}
+    ports:
+      # Mapped to 5433 on host to avoid colliding with local PostgreSQL on 5432
+      - '5433:5432'
+    volumes:
+      - wildguard_pgdata:/var/lib/postgresql/data
+      - ./migrations:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ['CMD-SHELL', 'pg_isready -U ${POSTGRES_USER:-wildguard} -d ${POSTGRES_DB:-wildguard}']
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  wildguard_pgdata:

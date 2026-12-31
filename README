@@ -1,1 +1,38 @@
+Technology Stack
+Frontend
+Next.js
+React
+TypeScript
+Tailwind CSS
+Leaflet
 
+Backend
+Node.js
+Express.js
+TypeScript
+
+JWT Authentication
+BcryptJS
+Database
+PostgreSQL
+PostGIS
+PGlite
+
+Tools
+Git and GitHub
+
+Docker
+Docker Compose
+
+npm
+
+Admin Dashboard
+
+5. System Workflow
+
+*Farmers register and log in to the application.
+*A farmer reports a wildlife sighting.
+*The system records the sighting details and location.
+*Nearby farmers can receive wildlife alerts.
+*Farmers view wildlife activity through the dashboard and map.
+*Farmers coordinate and take necessary precautions.
